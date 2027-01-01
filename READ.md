@@ -35,6 +35,7 @@ c) Adapter Microservices (5.c): Translation adapters converting internal domain 
 
 ## HLD on following services links
 
+                     ```text
                         [ Mobile / Web Client ]
                                    │
                                    ▼
