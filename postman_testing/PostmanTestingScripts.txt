@@ -1,0 +1,406 @@
+###Dummy Data
+--1000001	SMITA	MISHRA 
+--Saving: AN=1100000007 AID = 1000008
+--Business: AN=1200000003 AID=1000012
+--1000002	SHAKSHI	PATEL
+--1000003	VINIT	MODI
+--1000004	NAMRATA	SONI
+--1000005	KIRIT	JANI
+--1000006	JAYSHREE	RAWAT
+--1000007	DINESH	MENON
+
+
+##1) POST: ADD Account
+http://localhost:8083/api/v1/accounts/addAccount
+#1) Saving account
+Request Body
+{
+  "accountType": "SAVINGS",
+  "balance": 12000,
+  "customer": 1000004,
+  "interestRate": 4.0,
+  "minimumBalance": 15000
+}
+Response Body
+{
+    "accountId": 1000013,
+    "customer": 1000004,
+    "accountNumber": 1100000009,
+    "accountType": "SAVINGS",
+    "balance": 12000,
+    "createdBy": "system",
+    "createdAt": "2026-10-07T17:14:31.178615",
+    "interestRate": 4.0,
+    "minimumBalance": 15000,
+    "taxId": null,
+    "overdraftLimit": null
+}
+
+#2) Business Account
+Request Body
+{
+  "accountType": "BUSINESS",
+  "balance": 12000,
+  "customer": 1000004,
+  "overdraftLimit": 5000,
+  "taxId": "TX101"
+}
+Response Body
+{
+    "accountId": 1000014,
+    "customer": 1000004,
+    "accountNumber": 1200000004,
+    "accountType": "BUSINESS",
+    "balance": 12000,
+    "createdBy": "system",
+    "createdAt": "2026-10-07T17:16:30.8933924",
+    "interestRate": null,
+    "minimumBalance": null,
+    "taxId": "TX101",
+    "overdraftLimit": 5000
+}
+
+##2)GET: Get Accounts By Number
+http://localhost:8083/api/v1/accounts/1100000009/getAccountById
+Response
+{
+    "accountId": 1000013,
+    "customer": 1000004,
+    "accountNumber": 1100000009,
+    "accountType": "SAVINGS",
+    "balance": 12000,
+    "createdBy": "system",
+    "createdAt": "2026-10-07T17:14:31.545553",
+    "interestRate": 4,
+    "minimumBalance": 15000,
+    "taxId": null,
+    "overdraftLimit": null
+}
+
+##3)PUT: Deposit
+#1) Saving Account
+Response Body
+http://localhost:8083/api/v1/accounts/1100000007/deposit?amount=1509
+{
+  "accountId": 1000008,
+  "customer": 1000001,
+  "accountNumber": 1100000007,
+  "accountType": "SAVINGS",
+  "balance": 7564,
+  "createdBy": "system",
+  "createdAt": "2026-09-26T17:02:01.519582",
+  "interestRate": 4.5,
+  "minimumBalance": 1000,
+  "taxId": null,
+  "overdraftLimit": null
+}
+#2) Business Account
+http://localhost:8083/api/v1/accounts/1200000004/deposit?amount=1589
+{
+  "accountId": 1000014,
+  "customer": 1000004,
+  "accountNumber": 1200000004,
+  "accountType": "BUSINESS",
+  "balance": 15178,
+  "createdBy": "system",
+  "createdAt": "2026-10-07T17:16:30.903711",
+  "interestRate": null,
+  "minimumBalance": null,
+  "taxId": "TX101",
+  "overdraftLimit": 5000
+}
+
+##4) PUT: Withdrawl
+http://localhost:8083/api/v1/accounts/1200000004/withdraw?amount=15
+#1)SAVINGS
+Response
+{
+  "accountId": 1000008,
+  "customer": 1000001,
+  "accountNumber": 1100000007,
+  "accountType": "SAVINGS",
+  "balance": 7549,
+  "createdBy": "system",
+  "createdAt": "2026-09-26T17:02:01.519582",
+  "interestRate": 4.5,
+  "minimumBalance": 1000,
+  "taxId": null,
+  "overdraftLimit": null
+}
+#2)BUSINESS:
+Response
+{
+  "accountId": 1000014,
+  "customer": 1000004,
+  "accountNumber": 1200000004,
+  "accountType": "BUSINESS",
+  "balance": 15163,
+  "createdBy": "system",
+  "createdAt": "2026-10-07T17:16:30.903711",
+  "interestRate": null,
+  "minimumBalance": null,
+  "taxId": "TX101",
+  "overdraftLimit": 5000
+}
+##5)DELETE: deleteAccount
+http://localhost:8083/api/v1/accounts/1200000005/deleteAccount
+Response
+Account has been deleted successfully
+
+##6)POST: transferFund
+http://localhost:8083/api/v1/accounts/transferFund
+RequestBody:
+{
+    "fromAccountNumber":1200000003,
+    "toAccountNumber":1100000007,
+    "amount":"185",
+    "referenceNote":"Second time Self transfer to saving account my profit",
+    "location":"smit-xza1",
+    "deviceId":"dev-123"
+}
+Amount has been transferred successfully
+
+##7) 
+GetAll account output:
+[
+    {
+        "accountId": 1000011,
+        "customer": 1000002,
+        "accountNumber": 1200000002,
+        "accountType": "BUSINESS",
+        "balance": 50000,
+        "createdBy": "system",
+        "createdAt": "2026-09-27T00:44:49.58397",
+        "interestRate": null,
+        "minimumBalance": null,
+        "taxId": "TX101",
+        "overdraftLimit": 5000
+    },
+    {
+        "accountId": 1000009,
+        "customer": 1000002,
+        "accountNumber": 1200000001,
+        "accountType": "BUSINESS",
+        "balance": 50000,
+        "createdBy": "system",
+        "createdAt": "2026-09-26T17:58:56.038718",
+        "interestRate": null,
+        "minimumBalance": null,
+        "taxId": "TX101",
+        "overdraftLimit": 5000
+    },
+    {
+        "accountId": 1000014,
+        "customer": 1000004,
+        "accountNumber": 1200000004,
+        "accountType": "BUSINESS",
+        "balance": 15163,
+        "createdBy": "system",
+        "createdAt": "2026-10-07T17:16:30.903711",
+        "interestRate": null,
+        "minimumBalance": null,
+        "taxId": "TX101",
+        "overdraftLimit": 5000
+    },
+    {
+        "accountId": 1000012,
+        "customer": 1000001,
+        "accountNumber": 1200000003,
+        "accountType": "BUSINESS",
+        "balance": 75000,
+        "createdBy": "system",
+        "createdAt": "2026-09-29T22:49:25.379397",
+        "interestRate": null,
+        "minimumBalance": null,
+        "taxId": "TX101",
+        "overdraftLimit": 5000
+    },
+    {
+        "accountId": 1000008,
+        "customer": 1000001,
+        "accountNumber": 1100000007,
+        "accountType": "SAVINGS",
+        "balance": 7534,
+        "createdBy": "system",
+        "createdAt": "2026-09-26T17:02:01.519582",
+        "interestRate": 4.5,
+        "minimumBalance": 1000,
+        "taxId": null,
+        "overdraftLimit": null
+    },
+    {
+        "accountId": 1000013,
+        "customer": 1000004,
+        "accountNumber": 1100000009,
+        "accountType": "SAVINGS",
+        "balance": 12000,
+        "createdBy": "system",
+        "createdAt": "2026-10-07T17:14:31.545553",
+        "interestRate": 4,
+        "minimumBalance": 15000,
+        "taxId": null,
+        "overdraftLimit": null
+    },
+    {
+        "accountId": 1000010,
+        "customer": 1000003,
+        "accountNumber": 1100000008,
+        "accountType": "SAVINGS",
+        "balance": 12000,
+        "createdBy": "system",
+        "createdAt": "2026-09-27T00:43:06.768678",
+        "interestRate": 4,
+        "minimumBalance": 1000,
+        "taxId": null,
+        "overdraftLimit": null
+    }
+]
+
+##8)GET: transactions
+http://localhost:8083/api/v1/transactions/1000008/getHistory
+[
+  {
+    "transactionId": 1000014,
+    "transactionUuid": "7ce0c21a-5dae-4ae0-9fce-6b4908616401",
+    "sourceAccountId": 1000012,
+    "targetAccountId": 1000008,
+    "transactionType": "TRANSFER",
+    "amount": 185,
+    "sourceBalanceBefore": 70000,
+    "sourceBalanceAfter": 69815,
+    "targetBalanceBefore": 12534,
+    "targetBalanceAfter": 12719,
+    "location": "smit-xza1",
+    "deviceId": "dev-123",
+    "referenceNote": "Second time Self transfer to saving account my profit",
+    "transactionDate": "2026-10-07T18:39:53.158"
+  },
+  {
+    "transactionId": 1000013,
+    "transactionUuid": "a72b3683-78ce-473d-ab00-ef2d7a7f3244",
+    "sourceAccountId": 1000012,
+    "targetAccountId": 1000008,
+    "transactionType": "TRANSFER",
+    "amount": 5000,
+    "sourceBalanceBefore": 75000,
+    "sourceBalanceAfter": 70000,
+    "targetBalanceBefore": 7534,
+    "targetBalanceAfter": 12534,
+    "location": "smit-xza1",
+    "deviceId": "dev-123",
+    "referenceNote": "Self transfer to saving account my profit",
+    "transactionDate": "2026-10-07T18:37:49.331"
+  },
+  {
+    "transactionId": 1000011,
+    "transactionUuid": "4581e610-7df0-4bb2-bb81-92d58e378c10",
+    "sourceAccountId": 1000008,
+    "targetAccountId": null,
+    "transactionType": "DEBIT",
+    "amount": 15,
+    "sourceBalanceBefore": 7549,
+    "sourceBalanceAfter": 7534,
+    "targetBalanceBefore": null,
+    "targetBalanceAfter": null,
+    "location": "UNKNOWN_LOCATION",
+    "deviceId": "UNKNOWN_DEVICE",
+    "referenceNote": null,
+    "transactionDate": "2026-10-07T17:36:19.117"
+  },
+  {
+    "transactionId": 1000010,
+    "transactionUuid": "c4941bf5-471b-47fd-8794-5b4aca84478c",
+    "sourceAccountId": 1000008,
+    "targetAccountId": null,
+    "transactionType": "DEBIT",
+    "amount": 15,
+    "sourceBalanceBefore": 7564,
+    "sourceBalanceAfter": 7549,
+    "targetBalanceBefore": null,
+    "targetBalanceAfter": null,
+    "location": "UNKNOWN_LOCATION",
+    "deviceId": "UNKNOWN_DEVICE",
+    "referenceNote": null,
+    "transactionDate": "2026-10-07T17:35:14.262"
+  },
+  {
+    "transactionId": 1000007,
+    "transactionUuid": "c74ed0f6-36aa-4065-a513-fe5cf30e6edd",
+    "sourceAccountId": null,
+    "targetAccountId": 1000008,
+    "transactionType": "CREDIT",
+    "amount": 1509,
+    "sourceBalanceBefore": null,
+    "sourceBalanceAfter": null,
+    "targetBalanceBefore": 6055,
+    "targetBalanceAfter": 7564,
+    "location": "UNKNOWN_LOCATION",
+    "deviceId": "UNKNOWN_DEVICE",
+    "referenceNote": "Deposit to account",
+    "transactionDate": "2026-10-07T17:28:37.707"
+  },
+  {
+    "transactionId": 1000006,
+    "transactionUuid": "7628f901-91df-4aaa-8abe-ee3b6f64152c",
+    "sourceAccountId": null,
+    "targetAccountId": 1000008,
+    "transactionType": "CREDIT",
+    "amount": 15,
+    "sourceBalanceBefore": null,
+    "sourceBalanceAfter": null,
+    "targetBalanceBefore": 6040,
+    "targetBalanceAfter": 6055,
+    "location": "UNKNOWN_LOCATION",
+    "deviceId": "UNKNOWN_DEVICE",
+    "referenceNote": "Deposit to account",
+    "transactionDate": "2026-10-07T17:24:32.669"
+  },
+  {
+    "transactionId": 1000005,
+    "transactionUuid": "d07ee0d9-747f-4a67-a23c-f1ded9295c25",
+    "sourceAccountId": null,
+    "targetAccountId": 1000008,
+    "transactionType": "CREDIT",
+    "amount": 15,
+    "sourceBalanceBefore": null,
+    "sourceBalanceAfter": null,
+    "targetBalanceBefore": 6025,
+    "targetBalanceAfter": 6040,
+    "location": "UNKNOWN_LOCATION",
+    "deviceId": "UNKNOWN_DEVICE",
+    "referenceNote": "Deposit to account",
+    "transactionDate": "2026-09-29T23:03:30.052"
+  },
+  {
+    "transactionId": 1000004,
+    "transactionUuid": "7971804d-204e-418e-9d56-fcbb3ee76131",
+    "sourceAccountId": null,
+    "targetAccountId": 1000008,
+    "transactionType": "CREDIT",
+    "amount": 100,
+    "sourceBalanceBefore": null,
+    "sourceBalanceAfter": null,
+    "targetBalanceBefore": 5925,
+    "targetBalanceAfter": 6025,
+    "location": "UNKNOWN_LOCATION",
+    "deviceId": "UNKNOWN_DEVICE",
+    "referenceNote": "Deposit to account",
+    "transactionDate": "2026-09-29T22:59:03.967"
+  },
+  {
+    "transactionId": 1000003,
+    "transactionUuid": "0648d2df-750c-452b-895a-26b000f0b99b",
+    "sourceAccountId": null,
+    "targetAccountId": 1000008,
+    "transactionType": "CREDIT",
+    "amount": 925,
+    "sourceBalanceBefore": null,
+    "sourceBalanceAfter": null,
+    "targetBalanceBefore": 5000,
+    "targetBalanceAfter": 5925,
+    "location": "UNKNOWN_LOCATION",
+    "deviceId": "UNKNOWN_DEVICE",
+    "referenceNote": "Deposit to account",
+    "transactionDate": "2026-09-29T22:58:14.732"
+  }
+]
